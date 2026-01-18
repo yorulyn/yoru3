@@ -1,0 +1,56 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+<a href="{% url 'portfolio_create' %}">+ New Portfolio Post</a>
+<br>
+<form method="get" action="{% url 'portfolio' %}">
+    <label>
+        <input type="text" name="q" placeholder="Search for title..." value="{{search_query}}">
+    </label>
+    <button type="button">Search</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Bio</th>
+            <th>Template</th>
+            <th>Created at</th>
+            <th>Added by</th>
+            <th>View</th>
+            <th>Update</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for portfolio in portfolios %}
+        <tr>
+            <td>{{portfolio.title}}</td>
+            <td>{{portfolio.bio}}</td>
+            <td>{{portfolio.template}}</td>
+            <td>{{portfolio.created_at | date:"M d, Y"}}</td>
+            <td>{{portfolio.user}}</td>
+            <td><a href="{% url 'portfolio_detail' portfolio.pk %}">View</a></td>
+            <td><a href="{% url 'portfolio_update' portfolio.pk %}">Update</a></td>
+            <td><a href="{% url 'portfolio_delete' portfolio.pk %}">Delete</a></td>        
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8">No portfolios found.</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="8"><center>Total</center></td>
+        </tr>
+        <tr>
+            <td colspan="2">{{total_portfolios}}</td>
+            <td colspan="2">{{total_templates}}</td>
+            <td colspan="4">{{total_users}}</td>
+        </tr>
+    </tfoot>
+</table>
+
+{% endblock content %}
