@@ -1,17 +1,23 @@
 {% extends 'app/base.html' %}
 {% load static %}
+
 {% block content %}
-    <h1>New</h1>
-    <form action="{% url 'portfolio_create' %}" method="post">
+
+<div class="container">
+    <h1 class="form-title">New Portfolio Post</h1>
+
+    <form action="{% url 'portfolio_create' %}" method="post" class="center-form">
         {% csrf_token %}
-        <div>
+
+        <div class="form-group">
             <label for="id_title">Title:</label>
             <input type="text" id="id_title" name="title">
             {% for error in form.title.errors %}
-                <small style="color: red">{{ error }}</small>
+                <small class="error">{{ error }}</small>
             {% endfor %}
         </div>
-        <div>
+
+        <div class="form-group">
             <label for="id_user">User:</label>
             <select id="id_user" name="user">
                 {% for user in users %}
@@ -21,31 +27,36 @@
                 {% endfor %}
             </select>
             {% for error in form.user.errors %}
-                <small style="color: red">{{ error }}</small>
+                <small class="error">{{ error }}</small>
             {% endfor %}
         </div>
-        <div>
+
+        <div class="form-group">
             <label for="id_bio">Bio:</label>
-            <textarea type="text" id="id_bio" name="bio"></textarea>
+            <textarea id="id_bio" name="bio"></textarea>
             {% for error in form.bio.errors %}
-                <small style="color: red">{{ error }}</small>
+                <small class="error">{{ error }}</small>
             {% endfor %}
         </div>
-        <div>
+
+        <div class="form-group">
             <label for="id_template">Template:</label>
             {{form.template}}
             {% for error in form.template.errors %}
-                <small style="color: red">{{ error }}</small>
+                <small class="error">{{ error }}</small>
             {% endfor %}
         </div>
-        <div>
+
+        <div class="form-group">
             <label for="id_created_at">Created at:</label>
             <input type="date" id="id_created_at" name="created_at">
             {% for error in form.created_at.errors %}
-                <small style="color: red">{{ error }}</small>
+                <small class="error">{{ error }}</small>
             {% endfor %}
         </div>
-        <input type="submit" value="Save">
+
+        <input type="submit" value="Save" class="btn btn-save">
     </form>
+</div>
 
 {% endblock content %}

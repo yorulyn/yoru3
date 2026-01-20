@@ -1,12 +1,20 @@
 {% extends 'app/base.html' %}
 {% load static %}
+
 {% block content %}
 
+<div class="form-wrapper">
+    <div class="container">
         <div class="post-entry">
-            <h2><a href="">{{portfolio.title}}</a> </h2>
-            <p>{{portfolio.bio}}</p>
+            <h2>{{ portfolio.title }}</h2>
+            <p>{{ portfolio.bio }}</p>
         </div>
-        <a href="{% url 'portfolio_update' portfolio.pk %}">+ Edit Blog</a>
-        <a href="{% url 'portfolio_delete' portfolio.pk %}">- Delete Blog</a>
+
+        <div class="button-group">
+            <a href="{% url 'portfolio_update' portfolio.pk %}" class="btn btn-edit">+ Edit Blog</a>
+            <a href="{% url 'portfolio_delete' portfolio.pk %}" class="btn btn-delete">- Delete Blog</a>
+        </div>
+    </div>
+</div>
 
 {% endblock content %}

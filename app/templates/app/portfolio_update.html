@@ -1,11 +1,19 @@
 {% extends 'app/base.html' %}
 {% load static %}
+
 {% block content %}
-    <h1>Edit Post</h1>
-    <form action="{% url 'portfolio_update' portfolio.pk %}" method="post">
-        {% csrf_token %}
-        {{form.as_p}}
-        <input type="submit" value="Update">
-    </form>
+
+<div class="form-wrapper">
+    <div class="container">
+        <h1 class="form-title">Edit Post</h1>
+
+        <form action="{% url 'portfolio_update' portfolio.pk %}" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input type="submit" value="Update" class="btn btn-save">
+        </form>
+    </div>
+</div>
 
 {% endblock content %}
+

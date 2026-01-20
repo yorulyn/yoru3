@@ -12,6 +12,11 @@
         <label for="password">Password:</label>
         <input type="password" placeholder="Enter your password" name="password" required>
     </div>
-    <button type="submit">Log In</button>
+    <button type="submit" class="btn btn-login">Log In</button>
 </form>
+
+    <p>
+        <center>Don't have an account? <a href="{% url 'signup' %}">Sign Up</a></center>
+    </p>
+
 {% endblock content %}
